@@ -1,4 +1,4 @@
-# 🎵 SpiffyVGI – Cloud Music Playlist App
+# 🎵 Spiffy – Cloud Music Playlist App
 
 SpiffyVGI is a modern cloud-based music playlist application that allows users to upload, manage, and stream music from anywhere. Built with a scalable architecture, it enables seamless access across multiple devices.
 
