@@ -38,7 +38,7 @@ function HomePage() {
             Your music, your vibe.
           </h1>
           <p className="opacity-90 mb-6">Stream what you've uploaded, build playlists, and discover what's new in your library.</p>
-          <Link to="/_app/upload" search={{} as never}>
+          <Link to="/upload">
             <Button size="lg" className="bg-white text-foreground hover:bg-white/90 shadow-soft">
               Upload a song
             </Button>
@@ -96,7 +96,7 @@ function EmptyLibrary() {
       </div>
       <h3 className="text-xl font-semibold mb-1">Your library is empty</h3>
       <p className="text-muted-foreground mb-5">Upload your first song to start streaming.</p>
-      <Link to="/_app/upload" search={{} as never}>
+      <Link to="/upload">
         <Button className="bg-gradient-brand text-white shadow-glow">Upload a song</Button>
       </Link>
     </div>

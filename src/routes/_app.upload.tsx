@@ -70,7 +70,7 @@ function UploadPage() {
       if (insErr) throw insErr;
 
       toast.success("Song uploaded!");
-      navigate({ to: "/_app/library" as never });
+      navigate({ to: "/library" });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Upload failed");
     } finally {
