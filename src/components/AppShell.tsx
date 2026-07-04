@@ -48,9 +48,7 @@ export function AppShell() {
           </nav>
           <div className="p-3 border-t">
             <div className="flex items-center justify-between px-2 py-2">
-              <div className="text-xs text-muted-foreground truncate">
-                {user?.email}
-              </div>
+              <div className="text-xs text-muted-foreground truncate">{user?.email}</div>
               <Button size="icon" variant="ghost" onClick={signOut} title="Sign out">
                 <LogOut className="h-4 w-4" />
               </Button>
@@ -73,7 +71,11 @@ export function AppShell() {
           const Icon = n.icon;
           const active = router.state.location.pathname === n.to;
           return (
-            <Link key={n.to} to={n.to} className={`flex-1 flex flex-col items-center py-2 text-xs ${active ? "text-primary" : "text-muted-foreground"}`}>
+            <Link
+              key={n.to}
+              to={n.to}
+              className={`flex-1 flex flex-col items-center py-2 text-xs ${active ? "text-primary" : "text-muted-foreground"}`}
+            >
               <Icon className="h-5 w-5 mb-0.5" />
               {n.label}
             </Link>

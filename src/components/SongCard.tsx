@@ -1,17 +1,22 @@
 import { Play, Music2 } from "lucide-react";
 import { Song, usePlayer } from "@/hooks/use-player";
 
-const gradients = ["bg-gradient-brand", "bg-gradient-warm", "bg-gradient-cool", "bg-gradient-sunset", "bg-gradient-mint", "bg-gradient-aurora"];
+const gradients = [
+  "bg-gradient-brand",
+  "bg-gradient-warm",
+  "bg-gradient-cool",
+  "bg-gradient-sunset",
+  "bg-gradient-mint",
+  "bg-gradient-aurora",
+];
 
 export function SongCard({ song, queue }: { song: Song; queue: Song[] }) {
   const { playSong } = usePlayer();
-  const grad = gradients[Math.abs(song.id.charCodeAt(0) + song.id.charCodeAt(1)) % gradients.length];
+  const grad =
+    gradients[Math.abs(song.id.charCodeAt(0) + song.id.charCodeAt(1)) % gradients.length];
 
   return (
-    <button
-      onClick={() => playSong(song, queue)}
-      className="group text-left w-full"
-    >
+    <button onClick={() => playSong(song, queue)} className="group text-left w-full">
       <div className="relative aspect-square rounded-2xl overflow-hidden shadow-soft group-hover:shadow-card transition-shadow">
         {song.cover_url ? (
           <img src={song.cover_url} alt="" className="w-full h-full object-cover" />

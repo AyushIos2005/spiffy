@@ -37,7 +37,9 @@ function HomePage() {
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-3">
             Your music, your vibe.
           </h1>
-          <p className="opacity-90 mb-6">Stream what you've uploaded, build playlists, and discover what's new in your library.</p>
+          <p className="opacity-90 mb-6">
+            Stream what you've uploaded, build playlists, and discover what's new in your library.
+          </p>
           <Link to="/upload">
             <Button size="lg" className="bg-white text-foreground hover:bg-white/90 shadow-soft">
               Upload a song
@@ -66,7 +68,15 @@ function HomePage() {
   );
 }
 
-function Section({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
+function Section({
+  title,
+  subtitle,
+  children,
+}: {
+  title: string;
+  subtitle?: string;
+  children: React.ReactNode;
+}) {
   return (
     <section className="mb-10">
       <div className="flex items-end justify-between mb-4">
@@ -83,7 +93,9 @@ function Section({ title, subtitle, children }: { title: string; subtitle?: stri
 function Grid({ songs, queue }: { songs: any[]; queue: any[] }) {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-5">
-      {songs.map((s) => <SongCard key={s.id} song={s} queue={queue} />)}
+      {songs.map((s) => (
+        <SongCard key={s.id} song={s} queue={queue} />
+      ))}
     </div>
   );
 }
