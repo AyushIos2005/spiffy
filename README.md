@@ -6,13 +6,13 @@ SpiffyVGI is a modern cloud-based music playlist application that allows users t
 
 ## 🚀 Features
 
-* 🔐 User Authentication (Signup/Login)
-* 🎶 Upload and manage songs
-* 📂 Create and manage playlists
-* ☁️ Cloud-based storage (no local dependency)
-* 🎧 Music streaming support
-* 📱 Responsive modern UI
-* ⚡ Fast performance with optimized data fetching
+- 🔐 User Authentication (Signup/Login)
+- 🎶 Upload and manage songs
+- 📂 Create and manage playlists
+- ☁️ Cloud-based storage (no local dependency)
+- 🎧 Music streaming support
+- 📱 Responsive modern UI
+- ⚡ Fast performance with optimized data fetching
 
 ---
 
@@ -20,20 +20,20 @@ SpiffyVGI is a modern cloud-based music playlist application that allows users t
 
 ### Frontend
 
-* React (Vite)
-* TypeScript
-* Tailwind CSS
-* Radix UI Components
+- React (Vite)
+- TypeScript
+- Tailwind CSS
+- Radix UI Components
 
 ### Backend / Services
 
-* Supabase (Authentication + Database + Storage)
+- Supabase (Authentication + Database + Storage)
 
 ### State Management & Validation
 
-* TanStack React Query
-* React Hook Form
-* Zod
+- TanStack React Query
+- React Hook Form
+- Zod
 
 ---
 
@@ -110,19 +110,19 @@ npm run build
 
 ## 🔐 Security Notes
 
-* Environment variables are not exposed
-* Authentication handled via Supabase
-* Secure file upload recommended (validation required)
+- Environment variables are not exposed
+- Authentication handled via Supabase
+- Secure file upload recommended (validation required)
 
 ---
 
 ## 🌍 Future Improvements
 
-* 🔍 Search & filter songs
-* ❤️ Like / favorite system
-* 📥 Offline mode (PWA)
-* 🤖 AI-based recommendations
-* 🔗 Shareable playlists
+- 🔍 Search & filter songs
+- ❤️ Like / favorite system
+- 📥 Offline mode (PWA)
+- 🤖 AI-based recommendations
+- 🔗 Shareable playlists
 
 ---
 
@@ -143,7 +143,7 @@ This project is licensed under the MIT License.
 
 **Ayush Verma**
 
-* GitHub: https://github.com/AyushIos2005
+- GitHub: https://github.com/AyushIos2005
 
 ---
 

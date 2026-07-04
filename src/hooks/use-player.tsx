@@ -35,7 +35,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [duration, setDuration] = useState(0);
   const [volume, setVolumeState] = useState(0.8);
 
-  const current = index >= 0 ? queue[index] ?? null : null;
+  const current = index >= 0 ? (queue[index] ?? null) : null;
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -47,7 +47,10 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     a.addEventListener("ended", () => {
       setIndex((i) => (i + 1 < queue.length ? i + 1 : -1));
     });
-    return () => { a.pause(); audioRef.current = null; };
+    return () => {
+      a.pause();
+      audioRef.current = null;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -55,7 +58,9 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     const a = audioRef.current;
     if (!a || !current) return;
     a.src = current.audio_url;
-    a.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+    a.play()
+      .then(() => setIsPlaying(true))
+      .catch(() => setIsPlaying(false));
   }, [current?.id]);
 
   const playSong = (song: Song, q?: Song[]) => {
@@ -68,8 +73,14 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const togglePlay = () => {
     const a = audioRef.current;
     if (!a || !current) return;
-    if (isPlaying) { a.pause(); setIsPlaying(false); }
-    else { a.play().then(() => setIsPlaying(true)).catch(() => {}); }
+    if (isPlaying) {
+      a.pause();
+      setIsPlaying(false);
+    } else {
+      a.play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {});
+    }
   };
 
   const next = () => setIndex((i) => (i + 1 < queue.length ? i + 1 : i));
@@ -77,7 +88,10 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
   const seek = (sec: number) => {
     const a = audioRef.current;
-    if (a) { a.currentTime = sec; setProgress(sec); }
+    if (a) {
+      a.currentTime = sec;
+      setProgress(sec);
+    }
   };
 
   const setVolume = (v: number) => {
@@ -86,7 +100,22 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <Ctx.Provider value={{ queue, current, isPlaying, progress, duration, volume, playSong, togglePlay, next, prev, seek, setVolume }}>
+    <Ctx.Provider
+      value={{
+        queue,
+        current,
+        isPlaying,
+        progress,
+        duration,
+        volume,
+        playSong,
+        togglePlay,
+        next,
+        prev,
+        seek,
+        setVolume,
+      }}
+    >
       {children}
     </Ctx.Provider>
   );

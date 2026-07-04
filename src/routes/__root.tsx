@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/hooks/use-auth";
 import { PlayerProvider } from "@/hooks/use-player";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 import appCss from "../styles.css?url";
 
@@ -14,7 +15,11 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Sonic — Stream your music" },
-      { name: "description", content: "A vibrant music streaming app. Upload songs, create playlists, and listen anywhere." },
+      {
+        name: "description",
+        content:
+          "A vibrant music streaming app. Upload songs, create playlists, and listen anywhere.",
+      },
     ],
     links: [{ rel: "stylesheet", href: appCss }],
   }),
@@ -33,7 +38,9 @@ export const Route = createRootRoute({
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head><HeadContent /></head>
+      <head>
+        <HeadContent />
+      </head>
       <body>
         {children}
         <Scripts />
@@ -49,6 +56,7 @@ function RootComponent() {
         <PlayerProvider>
           <Outlet />
           <Toaster position="top-center" />
+          <SpeedInsights />
         </PlayerProvider>
       </AuthProvider>
     </QueryClientProvider>

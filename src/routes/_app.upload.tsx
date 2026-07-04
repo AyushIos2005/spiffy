@@ -44,7 +44,9 @@ function UploadPage() {
     try {
       // Upload audio
       const audioPath = `${user.id}/${Date.now()}-${audio.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-      const { error: aErr } = await supabase.storage.from("songs").upload(audioPath, audio, { contentType: audio.type });
+      const { error: aErr } = await supabase.storage
+        .from("songs")
+        .upload(audioPath, audio, { contentType: audio.type });
       if (aErr) throw aErr;
       const { data: aUrl } = supabase.storage.from("songs").getPublicUrl(audioPath);
 
@@ -52,7 +54,9 @@ function UploadPage() {
       let coverUrl: string | null = null;
       if (cover) {
         const coverPath = `${user.id}/${Date.now()}-${cover.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-        const { error: cErr } = await supabase.storage.from("covers").upload(coverPath, cover, { contentType: cover.type });
+        const { error: cErr } = await supabase.storage
+          .from("covers")
+          .upload(coverPath, cover, { contentType: cover.type });
         if (cErr) throw cErr;
         coverUrl = supabase.storage.from("covers").getPublicUrl(coverPath).data.publicUrl;
       }
@@ -85,14 +89,29 @@ function UploadPage() {
         <p className="text-muted-foreground mt-1">Add an audio file to your library.</p>
       </header>
 
-      <form onSubmit={handleSubmit} className="space-y-5 bg-card rounded-2xl border shadow-soft p-6">
+      <form
+        onSubmit={handleSubmit}
+        className="space-y-5 bg-card rounded-2xl border shadow-soft p-6"
+      >
         <div className="space-y-1.5">
           <Label htmlFor="title">Title</Label>
-          <Input id="title" required value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} />
+          <Input
+            id="title"
+            required
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            maxLength={120}
+          />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="artist">Artist</Label>
-          <Input id="artist" required value={artist} onChange={(e) => setArtist(e.target.value)} maxLength={120} />
+          <Input
+            id="artist"
+            required
+            value={artist}
+            onChange={(e) => setArtist(e.target.value)}
+            maxLength={120}
+          />
         </div>
 
         <div className="space-y-1.5">
@@ -100,10 +119,18 @@ function UploadPage() {
           <label className="flex items-center gap-3 px-4 py-4 rounded-xl border-2 border-dashed cursor-pointer hover:bg-muted/40 transition-colors">
             <UploadCloud className="h-6 w-6 text-primary" />
             <div className="flex-1 min-w-0">
-              <div className="font-medium text-sm truncate">{audio?.name ?? "Choose an MP3, WAV, or M4A file"}</div>
+              <div className="font-medium text-sm truncate">
+                {audio?.name ?? "Choose an MP3, WAV, or M4A file"}
+              </div>
               <div className="text-xs text-muted-foreground">Max 50MB recommended</div>
             </div>
-            <input type="file" accept="audio/*" required className="hidden" onChange={(e) => setAudio(e.target.files?.[0] ?? null)} />
+            <input
+              type="file"
+              accept="audio/*"
+              required
+              className="hidden"
+              onChange={(e) => setAudio(e.target.files?.[0] ?? null)}
+            />
           </label>
         </div>
 
@@ -112,14 +139,25 @@ function UploadPage() {
           <label className="flex items-center gap-3 px-4 py-4 rounded-xl border-2 border-dashed cursor-pointer hover:bg-muted/40 transition-colors">
             <Music2 className="h-6 w-6 text-primary" />
             <div className="flex-1 min-w-0">
-              <div className="font-medium text-sm truncate">{cover?.name ?? "Choose a JPG or PNG"}</div>
+              <div className="font-medium text-sm truncate">
+                {cover?.name ?? "Choose a JPG or PNG"}
+              </div>
               <div className="text-xs text-muted-foreground">Square image works best</div>
             </div>
-            <input type="file" accept="image/*" className="hidden" onChange={(e) => setCover(e.target.files?.[0] ?? null)} />
+            <input
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={(e) => setCover(e.target.files?.[0] ?? null)}
+            />
           </label>
         </div>
 
-        <Button type="submit" disabled={busy || !audio} className="w-full bg-gradient-brand text-white shadow-glow">
+        <Button
+          type="submit"
+          disabled={busy || !audio}
+          className="w-full bg-gradient-brand text-white shadow-glow"
+        >
           {busy ? "Uploading…" : "Upload song"}
         </Button>
       </form>

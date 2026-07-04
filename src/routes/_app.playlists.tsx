@@ -24,7 +24,10 @@ function PlaylistsPage() {
   const { data: playlists = [], refetch } = useQuery({
     queryKey: ["playlists", user?.id],
     queryFn: async () => {
-      const { data, error } = await supabase.from("playlists").select("*").order("created_at", { ascending: false });
+      const { data, error } = await supabase
+        .from("playlists")
+        .select("*")
+        .order("created_at", { ascending: false });
       if (error) throw error;
       return data;
     },
@@ -34,15 +37,24 @@ function PlaylistsPage() {
   const create = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user || !name.trim()) return;
-    const { error } = await supabase.from("playlists").insert({ name: name.trim(), user_id: user.id });
+    const { error } = await supabase
+      .from("playlists")
+      .insert({ name: name.trim(), user_id: user.id });
     if (error) toast.error(error.message);
-    else { setName(""); toast.success("Playlist created"); refetch(); }
+    else {
+      setName("");
+      toast.success("Playlist created");
+      refetch();
+    }
   };
 
   const remove = async (id: string) => {
     const { error } = await supabase.from("playlists").delete().eq("id", id);
     if (error) toast.error(error.message);
-    else { toast.success("Playlist deleted"); refetch(); }
+    else {
+      toast.success("Playlist deleted");
+      refetch();
+    }
   };
 
   return (
@@ -53,21 +65,38 @@ function PlaylistsPage() {
       </header>
 
       <form onSubmit={create} className="flex gap-2 mb-8">
-        <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="New playlist name" maxLength={80} />
+        <Input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="New playlist name"
+          maxLength={80}
+        />
         <Button type="submit" className="bg-gradient-brand text-white shadow-glow">
           <Plus className="h-4 w-4 mr-1" /> Create
         </Button>
       </form>
 
       {playlists.length === 0 ? (
-        <div className="text-center py-16 text-muted-foreground">No playlists yet. Create your first one above.</div>
+        <div className="text-center py-16 text-muted-foreground">
+          No playlists yet. Create your first one above.
+        </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {playlists.map((p, i) => {
-            const grads = ["bg-gradient-brand", "bg-gradient-warm", "bg-gradient-cool", "bg-gradient-aurora", "bg-gradient-sunset", "bg-gradient-mint"];
+            const grads = [
+              "bg-gradient-brand",
+              "bg-gradient-warm",
+              "bg-gradient-cool",
+              "bg-gradient-aurora",
+              "bg-gradient-sunset",
+              "bg-gradient-mint",
+            ];
             const g = grads[i % grads.length];
             return (
-              <div key={p.id} className="group bg-card rounded-2xl border shadow-soft overflow-hidden hover:shadow-card transition-shadow">
+              <div
+                key={p.id}
+                className="group bg-card rounded-2xl border shadow-soft overflow-hidden hover:shadow-card transition-shadow"
+              >
                 <div className={`aspect-[2/1] ${g} flex items-center justify-center`}>
                   <ListMusic className="h-12 w-12 text-white/90" />
                 </div>
@@ -76,7 +105,12 @@ function PlaylistsPage() {
                     <div className="font-semibold truncate">{p.name}</div>
                     <div className="text-xs text-muted-foreground">Playlist</div>
                   </div>
-                  <Button size="icon" variant="ghost" onClick={() => remove(p.id)} className="opacity-0 group-hover:opacity-100">
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => remove(p.id)}
+                    className="opacity-0 group-hover:opacity-100"
+                  >
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 </div>

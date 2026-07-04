@@ -11,7 +11,18 @@ function fmt(sec: number) {
 }
 
 export function PlayerBar() {
-  const { current, isPlaying, togglePlay, next, prev, progress, duration, seek, volume, setVolume } = usePlayer();
+  const {
+    current,
+    isPlaying,
+    togglePlay,
+    next,
+    prev,
+    progress,
+    duration,
+    seek,
+    volume,
+    setVolume,
+  } = usePlayer();
 
   return (
     <div className="border-t bg-card/95 backdrop-blur shadow-card">
@@ -28,7 +39,9 @@ export function PlayerBar() {
             )}
           </div>
           <div className="min-w-0">
-            <div className="font-medium text-sm truncate">{current?.title ?? "Nothing playing"}</div>
+            <div className="font-medium text-sm truncate">
+              {current?.title ?? "Nothing playing"}
+            </div>
             <div className="text-xs text-muted-foreground truncate">{current?.artist ?? "—"}</div>
           </div>
         </div>
@@ -52,7 +65,9 @@ export function PlayerBar() {
             </Button>
           </div>
           <div className="w-full max-w-xl flex items-center gap-2">
-            <span className="text-[11px] text-muted-foreground tabular-nums w-10 text-right">{fmt(progress)}</span>
+            <span className="text-[11px] text-muted-foreground tabular-nums w-10 text-right">
+              {fmt(progress)}
+            </span>
             <Slider
               value={[progress]}
               max={duration || 1}
@@ -61,14 +76,21 @@ export function PlayerBar() {
               disabled={!current}
               className="flex-1"
             />
-            <span className="text-[11px] text-muted-foreground tabular-nums w-10">{fmt(duration)}</span>
+            <span className="text-[11px] text-muted-foreground tabular-nums w-10">
+              {fmt(duration)}
+            </span>
           </div>
         </div>
 
         {/* Volume */}
         <div className="hidden md:flex items-center gap-2 w-[160px]">
           <Volume2 className="h-4 w-4 text-muted-foreground" />
-          <Slider value={[volume * 100]} max={100} step={1} onValueChange={(v) => setVolume(v[0] / 100)} />
+          <Slider
+            value={[volume * 100]}
+            max={100}
+            step={1}
+            onValueChange={(v) => setVolume(v[0] / 100)}
+          />
         </div>
       </div>
     </div>
